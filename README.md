@@ -1,49 +1,65 @@
-# Inventario
+# Inventory Management (kcrm)
 
-Inventario básico con PHP y MySQL, con las acciones de:
+![PHP](https://img.shields.io/badge/PHP-~7.4.0-777BB4?logo=php&logoColor=white)
+![CodeIgniter](https://img.shields.io/badge/CodeIgniter-3.1.2-EF4223?logo=codeigniter&logoColor=white)
+![MariaDB](https://img.shields.io/badge/MariaDB-10.4.x-003545?logo=mariadb&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.x-4479A1?logo=mysql&logoColor=white)
 
-- CRUD de un producto
-- Venta simple de un producto
+English | [Español](README.es.md)
 
-## Instalación
+Basic inventory system built with PHP (CodeIgniter 3) and MySQL/MariaDB, supporting:
 
-### Base de datos
+- Product CRUD (create, list, update, and delete products with category, reference, price, weight, and stock)
+- Simple product sale (registers a single-unit sale, validates available stock, decrements stock, and updates the last sale timestamp)
 
-- MariaDB 10.4.x o MySQL 8.x	
-- Crear una base de datos con collation utf8mb4_general_ci
-- Usar el script ubicado en [proyecto]/scripts/kcrm.sql para importar las tablas
+> Note: This project was developed as a technical challenge for a job application.
 
-### Aplicación
+## Requirements
 
-- PHP 7.4.x
-- Framework Codeigniter 3.x
+### Database
 
-#### Instalación
+- MariaDB 10.4.x or MySQL 8.x
+- A database created with `utf8mb4_general_ci` collation (default database name: `kcrm`)
 
-El software usa git para el manejo de versiones, para copiarlo localmente se ejecuta: 
+### Application
+
+- PHP 7.4.x (`~7.4.0`) with `ext-json` and `ext-mbstring` extensions enabled
+- CodeIgniter 3.1.2 (included in `system/`)
+- Apache with `mod_rewrite` enabled (`.htaccess` included)
+- Composer
+
+## Installation
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/gmllasacas/kcrm.git
+cd kcrm
 ```
 
-#### Configuración
+### 2. Import the database
 
-En el archivo de la ruta [proyecto]/application/config/development/database.php se configuran los datos de coneccion a la base de datos, modifique las siguientes variables:
+Create a database named `kcrm` with `utf8mb4_general_ci` collation and import the SQL script located at `scripts/kcrm.sql`.
+
+### 3. Configure the database connection
+
+The application defaults to the `development` environment in `index.php`. Update the database credentials in `application/config/development/database.php`:
 
 ```php
-$db['default']['hostname'] = '';
-$db['default']['username'] = '';
-$db['default']['password'] = '';
-$db['default']['database'] = '';
+$db['default']['hostname'] = 'localhost';
+$db['default']['username'] = 'your_username';
+$db['default']['password'] = 'your_password';
+$db['default']['database'] = 'kcrm';
 ```
-#### Dependencias
 
-Las dependencias son manejadas por composer, para ello se ejecuta:
+### 4. Install dependencies
+
+Generate the Composer autoloader (`vendor/autoload.php` is required by `application/config/development/config.php`):
 
 ```bash
-composer update
+composer install
 ```
 
-## Uso
+## Usage
 
-Solo ingresar al index del proyecto: https://localhost/[proyecto]/
+Open the project URL in your browser (for example, `http://localhost/kcrm/` or `https://localhost/kcrm/` depending on your local server setup). The default route loads `proceso/productos`.
