@@ -7,12 +7,12 @@
 
 English | [Español](README.es.md)
 
+> **Note:** This project was created as a technical challenge for a job application.
+
 Basic inventory system built with PHP (CodeIgniter 3) and MySQL/MariaDB, supporting:
 
 - Product CRUD (create, list, update, and delete products with category, reference, price, weight, and stock)
 - Simple product sale (registers a single-unit sale, validates available stock, decrements stock, and updates the last sale timestamp)
-
-> Note: This project was developed as a technical challenge for a job application.
 
 ## Requirements
 

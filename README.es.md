@@ -7,12 +7,13 @@
 
 [English](README.md) | Español
 
+> **Nota:** Este proyecto fue desarrollado como un reto técnico para una postulación laboral.
+
 Inventario básico con PHP (CodeIgniter 3) y MySQL/MariaDB, con las acciones de:
 
 - CRUD de productos (crear, listar, actualizar y eliminar productos con categoría, referencia, precio, peso y stock)
 - Venta simple de un producto (registra la venta de una unidad, valida el stock disponible, descuenta el stock y actualiza la fecha de última venta)
 
-> Nota: Este proyecto fue desarrollado como un reto técnico para una postulación laboral.
 
 ## Requisitos
 
